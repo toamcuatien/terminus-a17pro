@@ -29,3 +29,12 @@ on screen. Kernelcache is bundled, so KASLR does not need network download.
 - arm64e, bundle com.0xjohnny.Terminus, minOS 27.0; includes kernelcache.iphone16,2-24A446 + 7 .hwx templates.
 - Build patch for Xcode 26.5 SDK: raw vm_statistics64 buffer 0x1a0 / count 0x68 (27.x kernel) instead of old SDK struct 0xf8/62.
 
+
+## v0.2 — full + KASLR-only (26/12/2026)
+
+- Release: https://github.com/toamcuatien/terminus-a17pro/releases/tag/v0.2-candidate-iphone16,2-24A446
+- Terminus-KASLRonly-unsigned.ipa — SHA-256 `1cff58f29d363c307aab2817de2e13b4444fd3f68f36e3f7c142f222b78db4a4` (25.104.927 B). Biến thể này bật sẵn `kaslrOnly=YES`: chỉ chạy freed-page KASLR resolver rồi dừng (`KASLR ONLY PASS`), **không chạm ANE** → test an toàn hơn cho profile địa chỉ.
+- Terminus-a17pro-unsigned.ipa — SHA-256 `df621de3ef52ff36d78f430e1505ee42fe984129fbecd479f209895a5be63ec8` (25.105.041 B) — full (KASLR + ANE KRW), rủi ro hơn.
+- Cả hai đều arm64e, bundle com.0xjohnny.Terminus, minOS 27.0, có kernelcache.iphone16,2-24A446.
+- Gợi ý: chạy KASLR-only trước; nếu PASS (log `KASLR ONLY PASS slide=… base=…`) mới cân nhắc full.
+
