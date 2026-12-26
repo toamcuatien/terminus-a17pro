@@ -38,3 +38,12 @@ on screen. Kernelcache is bundled, so KASLR does not need network download.
 - Cả hai đều arm64e, bundle com.0xjohnny.Terminus, minOS 27.0, có kernelcache.iphone16,2-24A446.
 - Gợi ý: chạy KASLR-only trước; nếu PASS (log `KASLR ONLY PASS slide=… base=…`) mới cân nhắc full.
 
+
+## v0.3 — geometry theo iPhone19,2-24A446 (26/12/2026)
+
+- Release: https://github.com/toamcuatien/terminus-a17pro/releases/tag/v0.3-candidate-iphone16,2-24A446
+- Terminus-full-v0.3.ipa — SHA-256 `18cc0e7baf52c9d429329df5389d4e708f4440217b9fbd20199d8ba643bffe52` (25.105.047 B)
+- Terminus-KASLRonly-v0.3.ipa — SHA-256 `ad4f9a1d38548c5dec6fa53d3db8842dec6655914492449afd2e2ed880deb191` (25.104.936 B)
+- Thay đổi geometry: readSink 237/238, write 93/94, hwxCPUSubtype 11, zeroTemplate zero_h18, zeroMapCount 2, readPostObjectLinkOffset 0x2710.
+- Căn cứ: read consumer iPhone16,2 giống iPhone19,2 99.2% (256 insn, frame 0xf0, đọc [x19,#0x2710]/[x19,#0x2718]); write consumer giống hệt (frame 0x1f0, mov x24,x1).
+
