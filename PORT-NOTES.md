@@ -47,3 +47,12 @@ on screen. Kernelcache is bundled, so KASLR does not need network download.
 - Thay đổi geometry: readSink 237/238, write 93/94, hwxCPUSubtype 11, zeroTemplate zero_h18, zeroMapCount 2, readPostObjectLinkOffset 0x2710.
 - Căn cứ: read consumer iPhone16,2 giống iPhone19,2 99.2% (256 insn, frame 0xf0, đọc [x19,#0x2710]/[x19,#0x2718]); write consumer giống hệt (frame 0x1f0, mov x24,x1).
 
+
+## v0.4 — hwxCPUSubtype=7 (A17 Pro/H16) (26/12/2026)
+
+- Release: https://github.com/toamcuatien/terminus-a17pro/releases/tag/v0.4-candidate-iphone16,2-24A446
+- Terminus-full-v0.4.ipa — SHA-256 `51bd29c8d4f0b27d864d7b22cdc012f69b203b5769d4ef9c025aec7d485887f9`
+- Terminus-KASLRonly-v0.4.ipa — SHA-256 `ea398f0566b13d68e686b23bcdd6b808afd17f3c5378bb740657824b5cd73531`
+- Căn cứ: bảng HWX generation (coreml_to_ane_hwx): H16=7 (A17 Pro), H18=10 (A19), H18g/H19=11 (A20 Pro) → iPhone16,2 phải dùng 7. Giữ geometry H18 (read 237/238, write 93/94, zero_h18/2, readPost 0x2710) và cho phép retarget zero_h18 subtype 11→7 trong templateNamed.
+- v0.3 (hwx 11) và v0.4 (hwx 7) là hai biến thể để thử nếu model-load lỗi.
+
