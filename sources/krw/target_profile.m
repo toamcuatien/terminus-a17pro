@@ -532,8 +532,8 @@ static const KRWTargetProfile kProfiles[] = {
         // tools/target_profile.py from the exact kernelcache; bulk fields follow
         // the fixed host_statistics64 record offsets; scratch is a zero run in the
         // anonymous writable prelink tail before __LINKINFO. ANE geometry
-        // geometry follows iPhone19,2-24A446 (identical read/write consumer code):
-        // readSink 237/238, write 93/94, hwx 11, zero_h18, zeroMapCount 2.
+        // geometry follows iPhone19,2-24A446 (identical read/write consumer code);
+        // readSink 237/238, write 93/94, zero_h18, zeroMapCount 2. hwxCPUSubtype 7 = A17 Pro/H16 (H18=10 A19, H18g/H19=11 A20 Pro); zero_h18 source subtype 11 is retargeted.
         // non-socket 24A446 ANE profiles.
         .identifier = "iphone16,2-24A446",
         .machine = "iPhone16,2",
@@ -571,7 +571,7 @@ static const KRWTargetProfile kProfiles[] = {
         .readPostObjectLinkOffset = 0x2710,
         .readSinkLowPlane = 237,
         .readSinkHighPlane = 238,
-        .hwxCPUSubtype = 11,
+        .hwxCPUSubtype = 7,
         .readTemplate = "read_template",
         .readTemplateSize = 65536,
         .readTemplateSHA256 =
