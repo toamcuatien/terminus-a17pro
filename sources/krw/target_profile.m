@@ -532,8 +532,8 @@ static const KRWTargetProfile kProfiles[] = {
         // tools/target_profile.py from the exact kernelcache; bulk fields follow
         // the fixed host_statistics64 record offsets; scratch is a zero run in the
         // anonymous writable prelink tail before __LINKINFO. ANE geometry
-        // (hwxCPUSubtype 7, planes 235/236 and 91/92, zeroMapCount 1) is initially
-        // copied from the A17 Pro iPad16,1-24B156 profile; capabilities follow the
+        // geometry follows iPhone19,2-24A446 (identical read/write consumer code):
+        // readSink 237/238, write 93/94, hwx 11, zero_h18, zeroMapCount 2.
         // non-socket 24A446 ANE profiles.
         .identifier = "iphone16,2-24A446",
         .machine = "iPhone16,2",
@@ -568,10 +568,10 @@ static const KRWTargetProfile kProfiles[] = {
         .bulkReadAckDataBase = 0xfffffff00b36a7f0ULL,
         .bulkReadAckFlavor = 5,
         .bulkReadAckCount = 12,
-        .readPostObjectLinkOffset = 0,
-        .readSinkLowPlane = 235,
-        .readSinkHighPlane = 236,
-        .hwxCPUSubtype = 7,
+        .readPostObjectLinkOffset = 0x2710,
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
+        .hwxCPUSubtype = 11,
         .readTemplate = "read_template",
         .readTemplateSize = 65536,
         .readTemplateSHA256 =
@@ -580,18 +580,18 @@ static const KRWTargetProfile kProfiles[] = {
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 =
             "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
-        .writeLowPlane = 91,
-        .writeHighPlane = 92,
+        .writeLowPlane = 93,
+        .writeHighPlane = 94,
         .exactBindVectorOffset = 0x160,
         .exactWriteTemplate = "write_exact6_template",
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_template",
-        .zeroTemplateSize = 65536,
+        .zeroTemplate = "zero_h18_template",
+        .zeroTemplateSize = 81920,
         .zeroTemplateSHA256 =
-            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
-        .zeroMapCount = 1,
+            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+        .zeroMapCount = 2,
     },
 };
 
