@@ -19,7 +19,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: terminus-a17pro-unsigned-ipa
-          path: Terminus-a17pro-unsigned.ipa
+          path: |
+            Terminus-a17pro-unsigned.ipa
+            Terminus-KASLRonly-unsigned.ipa
           if-no-files-found: error
       - name: Upload logs on failure
         if: failure()
