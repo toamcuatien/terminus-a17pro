@@ -20,3 +20,12 @@ GitHub Actions `build-terminus-a17pro` (macos-26-intel), artifact
 
 App: `com.0xjohnny.Terminus` (same bundle id as upstream). Tap **RUN TESTS**; logs appear
 on screen. Kernelcache is bundled, so KASLR does not need network download.
+
+## Built candidate (26/12/2026)
+
+- Release: https://github.com/toamcuatien/terminus-a17pro/releases/tag/v0.1-candidate-iphone16,2-24A446
+- Local: Terminus-a17pro-unsigned.ipa (25,105,041 B)
+- SHA-256: e4ce4dd08e4b7f1a566e1612b044ed3543d832104a5b8f37628b7234aa2e58a3
+- arm64e, bundle com.0xjohnny.Terminus, minOS 27.0; includes kernelcache.iphone16,2-24A446 + 7 .hwx templates.
+- Build patch for Xcode 26.5 SDK: raw vm_statistics64 buffer 0x1a0 / count 0x68 (27.x kernel) instead of old SDK struct 0xf8/62.
+
